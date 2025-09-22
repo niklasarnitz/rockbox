@@ -94,14 +94,17 @@
 #include "audio_thread.h"
 #include "playback.h"
 #include "tdspeed.h"
+#ifdef HAVE_BLUETOOTH
+#include "bluetooth.h"
+#endif
 #if defined(HAVE_RECORDING) && !defined(SIMULATOR)
 #include "pcm_record.h"
 #endif
 
 #ifdef BUTTON_REC
-    #define SETTINGS_RESET BUTTON_REC
+#define SETTINGS_RESET BUTTON_REC
 #elif (CONFIG_KEYPAD == GIGABEAT_PAD)
-    #define SETTINGS_RESET BUTTON_A
+#define SETTINGS_RESET BUTTON_A
 #endif
 
 #if CONFIG_TUNER
@@ -141,7 +144,7 @@
 #endif
 #endif
 
-#if (CONFIG_PLATFORM & (PLATFORM_SDL|PLATFORM_MAEMO|PLATFORM_PANDORA))
+#if (CONFIG_PLATFORM & (PLATFORM_SDL | PLATFORM_MAEMO | PLATFORM_PANDORA))
 #ifdef SIMULATOR
 #include "sim_tasks.h"
 #endif
@@ -161,7 +164,7 @@ static void init(void);
  * to root_menu() at the end of main()
  * see definition of INIT_ATTR in config.h */
 #ifdef HAVE_ARGV_MAIN
-int main(int argc, char *argv[]) INIT_ATTR MAIN_NORETURN_ATTR ;
+int main(int argc, char *argv[]) INIT_ATTR MAIN_NORETURN_ATTR;
 int main(int argc, char *argv[])
 {
     sys_handle_argv(argc, argv);
@@ -201,10 +204,10 @@ int main(void)
 
 #if !defined(BOOTLOADER)
     allocate_playback_log();
-    if (!file_exists(ROCKBOX_DIR"/playername.txt"))
+    if (!file_exists(ROCKBOX_DIR "/playername.txt"))
     {
-        int fd = open(ROCKBOX_DIR"/playername.txt", O_CREAT|O_WRONLY|O_TRUNC, 0666);
-        if(fd >= 0)
+        int fd = open(ROCKBOX_DIR "/playername.txt", O_CREAT | O_WRONLY | O_TRUNC, 0666);
+        if (fd >= 0)
         {
             fdprintf(fd, "%s", MODEL_NAME);
             close(fd);
@@ -217,12 +220,12 @@ int main(void)
         char filename[MAX_PATH];
         const char *file =
 #ifdef APPLICATION
-                                ROCKBOX_DIR
+            ROCKBOX_DIR
 #else
-                                PLUGIN_APPS_DIR
+            PLUGIN_APPS_DIR
 #endif
-                                    "/autostart.rock";
-        if(file_exists(file)) /* no complaint if it doesn't exist */
+            "/autostart.rock";
+        if (file_exists(file)) /* no complaint if it doesn't exist */
         {
             plugin_load(file, NULL); /* start if it does */
         }
@@ -237,8 +240,8 @@ int main(void)
 }
 
 /* The disk isn't ready at boot, rblogo is stored in bin and erased after boot */
-int show_logo_boot( void ) INIT_ATTR;
-int show_logo_boot( void )
+int show_logo_boot(void) INIT_ATTR;
+int show_logo_boot(void)
 {
     unsigned char version[32];
     int font_h, ver_w;
@@ -251,14 +254,14 @@ int show_logo_boot( void )
     if (ver_w > LCD_WIDTH)
         lcd_putsxy(0, 0, rbversion);
     else
-        lcd_putsxy((LCD_WIDTH/2) - (ver_w/2), 0, version);
+        lcd_putsxy((LCD_WIDTH / 2) - (ver_w / 2), 0, version);
     lcd_bmp(&bm_rockboxlogo, (LCD_WIDTH - BMPWIDTH_rockboxlogo) / 2, 16);
 #else
     lcd_bmp(&bm_rockboxlogo, (LCD_WIDTH - BMPWIDTH_rockboxlogo) / 2, 10);
     if (ver_w > LCD_WIDTH)
-        lcd_putsxy(0, LCD_HEIGHT-font_h, rbversion);
+        lcd_putsxy(0, LCD_HEIGHT - font_h, rbversion);
     else
-        lcd_putsxy((LCD_WIDTH/2) - (ver_w/2), LCD_HEIGHT-font_h, version);
+        lcd_putsxy((LCD_WIDTH / 2) - (ver_w / 2), LCD_HEIGHT - font_h, version);
 #endif
     lcd_setfont(FONT_UI);
     lcd_update();
@@ -267,10 +270,10 @@ int show_logo_boot( void )
     lcd_remote_bmp(&bm_remote_rockboxlogo, 0, 10);
     lcd_remote_setfont(FONT_SYSFIXED);
     if (ver_w > LCD_REMOTE_WIDTH)
-        lcd_remote_putsxy(0, LCD_REMOTE_HEIGHT-font_h, rbversion);
+        lcd_remote_putsxy(0, LCD_REMOTE_HEIGHT - font_h, rbversion);
     else
-        lcd_remote_putsxy((LCD_REMOTE_WIDTH/2) - (ver_w/2),
-                      LCD_REMOTE_HEIGHT-font_h, version);
+        lcd_remote_putsxy((LCD_REMOTE_WIDTH / 2) - (ver_w / 2),
+                          LCD_REMOTE_HEIGHT - font_h, version);
     lcd_remote_setfont(FONT_UI);
     lcd_remote_update();
 #endif
@@ -302,27 +305,27 @@ static int INIT_ATTR init_dircache(bool preinit)
     }
     else
 #endif /* HAVE_EEPROM_SETTINGS */
-    if (!preinit)
-    {
-        result = dircache_enable();
-        if (result != 0)
+        if (!preinit)
         {
-            if (result > 0)
+            result = dircache_enable();
+            if (result != 0)
             {
-                /* Print "Scanning disk..." to the display. */
-                splash(0, str(LANG_SCANNING_DISK));
-                dircache_wait();
-                backlight_on();
-                show_logo_boot();
-            }
+                if (result > 0)
+                {
+                    /* Print "Scanning disk..." to the display. */
+                    splash(0, str(LANG_SCANNING_DISK));
+                    dircache_wait();
+                    backlight_on();
+                    show_logo_boot();
+                }
 
-            struct dircache_info info;
-            dircache_get_info(&info);
-            global_status.dircache_size = info.size;
-            status_save(true);
+                struct dircache_info info;
+                dircache_get_info(&info);
+                global_status.dircache_size = info.size;
+                status_save(true);
+            }
+            /* else don't wait or already enabled by load */
         }
-        /* else don't wait or already enabled by load */
-    }
 
     return result;
 }
@@ -361,8 +364,8 @@ static void init_tagcache(void)
             if (lang_is_rtl())
             {
                 splash_progress(ret, tagcache_get_max_commit_step(),
-                               "[%d/%d] %s", ret, tagcache_get_max_commit_step(),
-                               str(LANG_TAGCACHE_INIT));
+                                "[%d/%d] %s", ret, tagcache_get_max_commit_step(),
+                                str(LANG_TAGCACHE_INIT));
             }
             else
             {
@@ -372,7 +375,7 @@ static void init_tagcache(void)
             }
             clear = true;
         }
-        sleep(HZ/4);
+        sleep(HZ / 4);
     }
     tagtree_init();
 
@@ -400,7 +403,7 @@ static void init(void)
     lcd_remote_init();
 #endif
     FOR_NB_SCREENS(i)
-        global_status.font_id[i] = FONT_SYSFIXED;
+    global_status.font_id[i] = FONT_SYSFIXED;
     font_init();
     show_logo_boot();
     button_init();
@@ -512,7 +515,7 @@ static void init(void)
     lcd_remote_init();
 #endif
     FOR_NB_SCREENS(i)
-        global_status.font_id[i] = FONT_SYSFIXED;
+    global_status.font_id[i] = FONT_SYSFIXED;
     font_init();
 
     settings_reset();
@@ -581,13 +584,14 @@ static void init(void)
     CHART(">storage_init");
     rc = storage_init();
     CHART("<storage_init");
-    if(rc)
+    if (rc)
     {
         lcd_clear_display();
         lcd_putsf(0, 1, "ATA error: %d", rc);
         lcd_puts(0, 3, "Press button to debug");
         lcd_update();
-        while(!(button_get(true) & BUTTON_REL)); /* DO NOT CHANGE TO ACTION SYSTEM */
+        while (!(button_get(true) & BUTTON_REL))
+            ; /* DO NOT CHANGE TO ACTION SYSTEM */
         dbg_ports();
         panicf("ata: %d", rc);
     }
@@ -612,7 +616,7 @@ static void init(void)
         firmware_settings.disk_clean = false;
 #endif
         /* enter USB mode early, before trying to mount */
-        if (button_get_w_tmo(HZ/10) == SYS_USB_CONNECTED)
+        if (button_get_w_tmo(HZ / 10) == SYS_USB_CONNECTED)
 #if (CONFIG_STORAGE & STORAGE_MMC)
             if (!mmc_touched() ||
                 (mmc_remove_request() == SYS_HOTSWAP_EXTRACTED))
@@ -634,9 +638,9 @@ static void init(void)
         CHART(">disk_mount_all");
         rc = disk_mount_all();
         CHART("<disk_mount_all");
-        if (rc<=0)
+        if (rc <= 0)
         {
-            int line=0;
+            int line = 0;
             lcd_clear_display();
             lcd_putsf(0, line++, "No partition found (%d).", rc);
 #ifndef USB_NONE
@@ -648,7 +652,8 @@ static void init(void)
             lcd_puts(0, line++, rbversion);
 
             struct partinfo pinfo;
-            for (int i = 0 ; i < NUM_VOLUMES ; i++) {
+            for (int i = 0; i < NUM_VOLUMES; i++)
+            {
                 disk_partinfo(i, &pinfo);
                 if (pinfo.type)
                     lcd_putsf(0, line++, "P%d T%02x S%08lx",
@@ -658,27 +663,30 @@ static void init(void)
 
 #if defined(MAX_VIRT_SECTOR_SIZE) && defined(DEFAULT_VIRT_SECTOR_SIZE)
 #ifdef HAVE_MULTIDRIVE
-            for (int i = 0 ; i < NUM_DRIVES ; i++)
+            for (int i = 0; i < NUM_DRIVES; i++)
 #endif
-                disk_set_sector_multiplier(IF_MD(i,) DEFAULT_VIRT_SECTOR_SIZE/SECTOR_SIZE);
+                disk_set_sector_multiplier(IF_MD(i, ) DEFAULT_VIRT_SECTOR_SIZE / SECTOR_SIZE);
 #endif
 
 #ifndef USB_NONE
             usb_start_monitoring();
-            while(button_get(true) != SYS_USB_CONNECTED) {};
+            while (button_get(true) != SYS_USB_CONNECTED)
+            {
+            };
             gui_usb_screen_run(true);
 #elif !defined(DEBUG) && !(CONFIG_STORAGE & STORAGE_RAMDISK)
-            sleep(HZ*5);
+            sleep(HZ * 5);
 #endif
 
 #if !defined(DEBUG) && !(CONFIG_STORAGE & STORAGE_RAMDISK)
             system_reboot();
 #else
             rc = disk_mount_all();
-            if (rc <= 0) {
+            if (rc <= 0)
+            {
                 lcd_putsf(0, 4, "Error mounting: %08x", rc);
                 lcd_update();
-                sleep(HZ*5);
+                sleep(HZ * 5);
                 system_reboot();
             }
 #endif
@@ -692,21 +700,21 @@ static void init(void)
     settings_load();
     CHART("<settings_load");
 
-#if defined(BUTTON_REC) || \
+#if defined(BUTTON_REC) ||             \
     (CONFIG_KEYPAD == GIGABEAT_PAD) || \
-    (CONFIG_KEYPAD == IPOD_4G_PAD) || \
+    (CONFIG_KEYPAD == IPOD_4G_PAD) ||  \
     (CONFIG_KEYPAD == IRIVER_H10_PAD)
     if (global_settings.clear_settings_on_hold &&
 #ifdef SETTINGS_RESET
-    /* Reset settings if holding the reset button. (Rec on Archos,
-       A on Gigabeat) */
-    ((button_status() & SETTINGS_RESET) == SETTINGS_RESET))
+        /* Reset settings if holding the reset button. (Rec on Archos,
+           A on Gigabeat) */
+        ((button_status() & SETTINGS_RESET) == SETTINGS_RESET))
 #else
-    /* Reset settings if the hold button is turned on */
-    (button_hold()))
+        /* Reset settings if the hold button is turned on */
+        (button_hold()))
 #endif
     {
-        splash(HZ*2, str(LANG_RESET_DONE_CLEAR));
+        splash(HZ * 2, str(LANG_RESET_DONE_CLEAR));
         settings_reset();
     }
 #endif
@@ -758,6 +766,12 @@ static void init(void)
     CHART("<audio_init");
     talk_announce_voice_invalid(); /* notify user w/ voice prompt if voice file invalid */
 
+#ifdef HAVE_BLUETOOTH
+    CHART(">bluetooth_init");
+    bluetooth_init();
+    CHART("<bluetooth_init");
+#endif
+
 #ifdef HAVE_WIFI
     wifi_init();
 #endif
@@ -791,21 +805,22 @@ static void init(void)
 void cop_main(void) MAIN_NORETURN_ATTR;
 void cop_main(void)
 {
-/* This is the entry point for the coprocessor
-   Anyone not running an upgraded bootloader will never reach this point,
-   so it should not be assumed that the coprocessor be usable even on
-   platforms which support it.
+    /* This is the entry point for the coprocessor
+       Anyone not running an upgraded bootloader will never reach this point,
+       so it should not be assumed that the coprocessor be usable even on
+       platforms which support it.
 
-   A kernel thread is initially setup on the coprocessor and immediately
-   destroyed for purposes of continuity. The cop sits idle until at least
-   one thread exists on it. */
+       A kernel thread is initially setup on the coprocessor and immediately
+       destroyed for purposes of continuity. The cop sits idle until at least
+       one thread exists on it. */
 
 #if NUM_CORES > 1
     system_init();
     kernel_init();
     /* This should never be reached */
 #endif
-    while(1) {
+    while (1)
+    {
         sleep_core(COP);
     }
 }

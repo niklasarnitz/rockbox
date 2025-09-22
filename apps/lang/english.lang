@@ -16984,3 +16984,122 @@
     *: "sort playlists"
   </voice>
 </phrase>
+<phrase>
+  id: LANG_BLUETOOTH_ENABLED
+  desc: in sound_settings
+  user: core
+  <source>
+    *: none
+    erosqnative: "Bluetooth Enabled"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Bluetooth Enabled"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Bluetooth Enabled"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUDIO_CODEC
+  desc: in sound_settings
+  user: core
+  <source>
+    *: none
+    erosqnative: "Bluetooth Audio Codec"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Bluetooth Audio Codec"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Bluetooth Audio Codec"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CODEC_SBC
+  desc: in sound_settings
+  user: core
+  <source>
+    *: none
+    erosqnative: "SBC"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "SBC"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "SBC"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_CODEC_APTX
+  desc: in sound_settings
+  user: core
+  <source>
+    *: none
+    erosqnative: "aptX"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "aptX"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "aptX"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_VOLUME
+  desc: in sound_settings
+  user: core
+  <source>
+    *: none
+    erosqnative: "Bluetooth Volume"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Bluetooth Volume"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Bluetooth Volume"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_AUTO_CONNECT
+  desc: in sound_settings
+  user: core
+  <source>
+    *: none
+    erosqnative: "Auto-Connect"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Auto-Connect"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Auto-Connect"
+  </voice>
+</phrase>
+<phrase>
+  id: LANG_BLUETOOTH_MENU
+  desc: in sound_settings
+  user: core
+  <source>
+    *: none
+    erosqnative: "Bluetooth"
+  </source>
+  <dest>
+    *: none
+    erosqnative: "Bluetooth"
+  </dest>
+  <voice>
+    *: none
+    erosqnative: "Bluetooth"
+  </voice>
+</phrase>

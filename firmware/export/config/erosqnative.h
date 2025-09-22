@@ -3,11 +3,11 @@
  */
 
 /* For Rolo and boot loader */
-#define MODEL_NAME   "AIGO Eros Q Native"
+#define MODEL_NAME "AIGO Eros Q Native"
 #define MODEL_NUMBER 116
 #define BOOTFILE_EXT "erosq"
-#define BOOTFILE     "rockbox." BOOTFILE_EXT
-#define BOOTDIR      "/.rockbox"
+#define BOOTFILE "rockbox." BOOTFILE_EXT
+#define BOOTDIR "/.rockbox"
 
 /* Define EROSQN_VER as an "extradefine" in the configure script -
  * v1, v2 players: "1"
@@ -23,13 +23,13 @@
 #endif
 
 /* CPU defines */
-#define CONFIG_CPU      X1000
-#define X1000_EXCLK_FREQ   24000000
-#define CPU_FREQ           1008000000
+#define CONFIG_CPU X1000
+#define X1000_EXCLK_FREQ 24000000
+#define CPU_FREQ 1008000000
 #define HAVE_FPU
 
 #ifndef SIMULATOR
-#define TIMER_FREQ         X1000_EXCLK_FREQ
+#define TIMER_FREQ X1000_EXCLK_FREQ
 #endif
 
 /* kernel defines */
@@ -41,32 +41,32 @@
 
 /* Buffers for plugsins and codecs */
 #define PLUGIN_BUFFER_SIZE 0x200000 /* 2 MiB */
-#define CODEC_SIZE         0x100000 /* 1 MiB */
+#define CODEC_SIZE 0x100000         /* 1 MiB */
 
 /* LCD defines */
-#define CONFIG_LCD   LCD_EROSQ
-#define LCD_WIDTH  320
+#define CONFIG_LCD LCD_EROSQ
+#define LCD_WIDTH 320
 #define LCD_HEIGHT 240
-#define LCD_DEPTH  16 /* Future Improvement: 18 or 24 bpp if display supports it */
-#define LCD_PIXELFORMAT  RGB565
+#define LCD_DEPTH 16 /* Future Improvement: 18 or 24 bpp if display supports it */
+#define LCD_PIXELFORMAT RGB565
 /* sqrt(240^2 + 320^2) / 2.0 = 200 */
 #define LCD_DPI 200
 #define HAVE_LCD_COLOR
 #define HAVE_LCD_BITMAP
 #define HAVE_LCD_ENABLE
 #define HAVE_LCD_SHUTDOWN
-//#define LCD_X1000_DMA_WAITFORFRAME
+// #define LCD_X1000_DMA_WAITFORFRAME
 
 #define HAVE_BACKLIGHT
 #define HAVE_BACKLIGHT_BRIGHTNESS
-#define MIN_BRIGHTNESS_SETTING      1
-#define MAX_BRIGHTNESS_SETTING      255
-#define BRIGHTNESS_STEP             5
-#define DEFAULT_BRIGHTNESS_SETTING  70
+#define MIN_BRIGHTNESS_SETTING 1
+#define MAX_BRIGHTNESS_SETTING 255
+#define BRIGHTNESS_STEP 5
+#define DEFAULT_BRIGHTNESS_SETTING 70
 #define CONFIG_BACKLIGHT_FADING BACKLIGHT_FADING_SW_SETTING
 
 /* RTC settings */
-#define CONFIG_RTC      RTC_X1000
+#define CONFIG_RTC RTC_X1000
 
 /* Codec / audio hardware defines */
 #define HW_SAMPR_CAPS SAMPR_CAP_ALL_192
@@ -82,13 +82,13 @@
 #endif
 
 /* Button defines */
-#define CONFIG_KEYPAD   EROSQ_PAD
+#define CONFIG_KEYPAD EROSQ_PAD
 #define HAVE_SCROLLWHEEL
 #define HAVE_HEADPHONE_DETECTION
 #define HAVE_LINEOUT_DETECTION
 
 /* Storage defines */
-#define CONFIG_STORAGE  STORAGE_SD
+#define CONFIG_STORAGE STORAGE_SD
 #define HAVE_HOTSWAP
 #define HAVE_HOTSWAP_STORAGE_AS_MAIN
 #define HAVE_MULTIVOLUME
@@ -96,8 +96,8 @@
 #define STORAGE_NEEDS_BOUNCE_BUFFER
 
 /* Power management */
-#define CONFIG_BATTERY_MEASURE (VOLTAGE_MEASURE | PERCENTAGE_MEASURE/*|CURRENT_MEASURE*/)
-#define CONFIG_CHARGING        CHARGING_MONITOR
+#define CONFIG_BATTERY_MEASURE (VOLTAGE_MEASURE | PERCENTAGE_MEASURE /*|CURRENT_MEASURE*/)
+#define CONFIG_CHARGING CHARGING_MONITOR
 #define HAVE_SW_POWEROFF
 
 #ifndef SIMULATOR
@@ -108,13 +108,13 @@
 
 /* Battery */
 #define BATTERY_CAPACITY_DEFAULT 1300 /* default battery capacity */
-#define BATTERY_CAPACITY_MIN 1300  /* min. capacity selectable */
-#define BATTERY_CAPACITY_MAX 1300 /* max. capacity selectable */
-#define BATTERY_CAPACITY_INC 0   /* capacity increment */
+#define BATTERY_CAPACITY_MIN 1300     /* min. capacity selectable */
+#define BATTERY_CAPACITY_MAX 1300     /* max. capacity selectable */
+#define BATTERY_CAPACITY_INC 0        /* capacity increment */
 
-#define CURRENT_NORMAL 100      // 1.7mA * 60s
+#define CURRENT_NORMAL 100 // 1.7mA * 60s
 #define CURRENT_BACKLIGHT 180
-#define CURRENT_MAX_CHG 500     // bursts higher if needed
+#define CURRENT_MAX_CHG 500 // bursts higher if needed
 
 /* Multiboot */
 #define HAVE_BOOTDATA
@@ -138,13 +138,13 @@
 #define HAVE_BOOTLOADER_USB_MODE
 /* This appears to improve transfer performance (the default is 64 KiB).
  * Going any higher doesn't help but we're still slower than the OF. */
-#define USB_READ_BUFFER_SIZE    (128 * 1024)
-#define USB_WRITE_BUFFER_SIZE   (128 * 1024)
+#define USB_READ_BUFFER_SIZE (128 * 1024)
+#define USB_WRITE_BUFFER_SIZE (128 * 1024)
 #endif
 
 #ifdef BOOTLOADER
 /* Ignore on any key can cause surprising USB issues in the bootloader */
-# define USBPOWER_BTN_IGNORE (~(BUTTON_PREV|BUTTON_NEXT))
+#define USBPOWER_BTN_IGNORE (~(BUTTON_PREV | BUTTON_NEXT))
 #endif
 
 /* Rockbox capabilities */
@@ -157,3 +157,6 @@
 #define HAVE_QUICKSCREEN
 #define HAVE_HOTKEY
 #define HAVE_BOOTLOADER_SCREENDUMP
+
+/* Bluetooth support (HW4+ only) */
+#define HAVE_BLUETOOTH
